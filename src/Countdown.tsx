@@ -7,8 +7,7 @@ import { Burst, Stars, rich } from "./motion";
  * The moment the password page opens, with the UTC offset. Change it to a minute from now to test.
  * Midnight tonight: "2027-01-01T00:00:00+01:00"
  */
-// export const UNLOCK = Date.parse("2027-01-01T00:00:00+01:00");
-export const UNLOCK = Date.parse("2026-12-31T23:00:00+01:00");
+export const UNLOCK = Date.parse("2027-01-01T00:00:00+01:00");
 
 /** The line above the countdown. **text** is bold. */
 const TEXT = "Awwwhhh.. someone's gotta be patient ;)";
