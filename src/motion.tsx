@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 
-const BIG_STAR = "M66 0Q72 60 132 66Q72 72 66 132Q60 72 0 66Q60 60 66 0Z";
+export const BIG_STAR = "M66 0Q72 60 132 66Q72 72 66 132Q60 72 0 66Q60 60 66 0Z";
 const SPARKS = 12;
 
 export const vars = (v: Record<string, string | number>) => v as CSSProperties;
