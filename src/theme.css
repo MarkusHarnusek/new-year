@@ -1,0 +1,108 @@
+/* Cormorant Garamond, self-hosted variable font: one file covers 600 and 700. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Background, red to purple */
+  --wine: #741a35;
+  --burgundy: #4a0d2a;
+  --plum: #2a0f3a;
+  /* On top of it */
+  --gold: #f0d29a;
+  --cream: #fff3ea;
+  --blush: #eebfc4;
+  --rose: #dd7f92; /* ornament only: too low in contrast for text on wine */
+
+  --background: radial-gradient(
+    120% 70% at 50% 15%,
+    var(--wine),
+    var(--burgundy) 50%,
+    var(--plum)
+  );
+
+  /* Five fixed sizes, as weight size/line-height family */
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --type-display: 700 4rem/1 var(--serif); /* 64 */
+  --type-title: 700 2.5rem/1.1 var(--serif); /* 40 */
+  --type-heading: 700 1.75rem/1.2 var(--serif); /* 28 */
+  --type-body: 600 1.375rem/1.45 var(--serif); /* 22 */
+  --type-small: 600 1.125rem/1.4 var(--serif); /* 18 */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  /* !important because every "font:" shorthand resets it to old-style digits */
+  font-variant-numeric: lining-nums !important;
+}
+
+html {
+  background: var(--plum);
+  scroll-behavior: smooth;
+  scrollbar-color: var(--rose) var(--plum);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--cream);
+  font: var(--type-body);
+}
+
+/* A fixed layer, because background-attachment: fixed breaks on iOS. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background: var(--background);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--plum);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

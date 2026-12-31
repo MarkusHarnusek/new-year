@@ -1,0 +1,221 @@
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0 max(1.5rem, env(safe-area-inset-left)) calc(4rem + env(safe-area-inset-bottom));
+}
+
+section {
+  padding-top: 6rem;
+}
+
+h2 {
+  font: var(--type-title);
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Greeting */
+.greeting {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(1.5rem + env(safe-area-inset-top)) 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.greeting h1 {
+  font: var(--type-display);
+  color: var(--gold);
+  letter-spacing: -0.01em;
+  margin: 1.5rem 0;
+}
+
+.greeting p {
+  max-width: 19rem;
+  text-wrap: balance;
+}
+
+.stars {
+  width: 17rem;
+  height: auto;
+  overflow: visible;
+}
+
+.stars path {
+  fill: var(--gold);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloom 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.stars path:nth-child(2) { animation-delay: 0.25s; }
+.stars path:nth-child(3) { animation-delay: 0.4s; }
+.stars path:nth-child(4) { animation-delay: 0.55s; }
+.stars .rose { fill: var(--rose); }
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-45deg);
+  }
+}
+
+.swatches {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gold);
+}
+
+.swatches li {
+  flex: 0 1 2.75rem;
+}
+
+.swatches a {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+
+.swatches span {
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.swatches a:hover span,
+.swatches a:active span {
+  transform: scale(1.15);
+}
+
+/* Colours: one continuous strip, edge to edge on a phone */
+.colours {
+  list-style: none;
+  margin: 0 -1.5rem;
+}
+
+.colours button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.125rem 1rem;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border: 0;
+  text-align: left;
+  font: var(--type-small);
+  cursor: pointer;
+  transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.colours li {
+  scroll-margin-top: 30vh;
+}
+
+.colours button:active,
+.colours li:target button {
+  padding-block: 2rem;
+}
+
+.colours button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -6px;
+}
+
+.colours .code {
+  font-variant-ligatures: none;
+}
+
+/* Dark text on a light colour looks thinner, so it goes up to bold. */
+.colours .on-light {
+  font-weight: 700;
+}
+
+.colours strong {
+  font: var(--type-heading);
+}
+
+.colours .use {
+  grid-column: 1 / -1;
+}
+
+.hint {
+  font: var(--type-small);
+  color: var(--blush);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Type */
+.sizes {
+  list-style: none;
+}
+
+.sizes li {
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.sizes li + li {
+  border-top: 1px solid rgb(240 210 154 / 0.35);
+}
+
+.sizes .spec {
+  font: var(--type-small);
+  color: var(--blush);
+  margin-top: 0.5rem;
+}
+
+/* Letter */
+.letter h3 {
+  font: var(--type-heading);
+  margin: 2.5rem 0 0.5rem;
+}
+
+.letter p {
+  text-wrap: pretty;
+}
+
+.letter p + p {
+  margin-top: 1rem;
+}
+
+.letter .note {
+  font: var(--type-small);
+  color: var(--blush);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.letter p.close {
+  margin-top: 2.5rem;
+  font: var(--type-heading);
+  color: var(--gold);
+  text-wrap: balance;
+}
+
+@media (min-width: 30rem) {
+  .colours {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars path {
+    animation: none;
+  }
+  .swatches span,
+  .colours button {
+    transition: none;
+  }
+}
