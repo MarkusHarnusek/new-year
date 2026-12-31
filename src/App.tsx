@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { Sky, Star, Words, useReveal, vars } from "./motion";
 import "./App.css";
+import "./motion.css";
 
 const colours = [
   { id: "wine", name: "Wine", hex: "#741a35", use: "Background, top glow", dark: true },
@@ -14,13 +16,36 @@ const colours = [
 const sizes = [
   { name: "Display", px: 64, weight: "bold", type: "display", sample: "Midnight", gold: true },
   { name: "Title", px: 40, weight: "bold", type: "title", sample: "The year we had", gold: true },
-  { name: "Heading", px: 28, weight: "bold", type: "heading", sample: "What I want to remember", gold: false },
-  { name: "Body", px: 22, weight: "semibold", type: "body", sample: "For every ordinary evening that turned out to be the best part of the week.", gold: false },
-  { name: "Small", px: 18, weight: "semibold", type: "small", sample: "31 December, just before twelve", gold: false },
+  {
+    name: "Heading",
+    px: 28,
+    weight: "bold",
+    type: "heading",
+    sample: "What I want to remember",
+    gold: false,
+  },
+  {
+    name: "Body",
+    px: 22,
+    weight: "semibold",
+    type: "body",
+    sample: "For every ordinary evening that turned out to be the best part of the week.",
+    gold: false,
+  },
+  {
+    name: "Small",
+    px: 18,
+    weight: "semibold",
+    type: "small",
+    sample: "31 December, just before twelve",
+    gold: false,
+  },
 ];
 
 export default function App() {
   const [copied, setCopied] = useState<{ id: string; ok: boolean } | null>(null);
+  const [ripple, setRipple] = useState<{ id: string; x: number; y: number; n: number } | null>(null);
+  useReveal();
 
   useEffect(() => {
     if (!copied) return;
@@ -28,7 +53,12 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [copied]);
 
-  async function copy(id: string, hex: string) {
+  async function copy(e: MouseEvent<HTMLButtonElement>, id: string, hex: string) {
+    const box = e.currentTarget.getBoundingClientRect();
+    // A keyboard press has no position, so it ripples from the middle.
+    const x = e.detail ? e.clientX - box.left : box.width / 2;
+    const y = e.detail ? e.clientY - box.top : box.height / 2;
+    setRipple((r) => ({ id, x, y, n: (r?.n ?? 0) + 1 }));
     try {
       await navigator.clipboard.writeText(hex);
       setCopied({ id, ok: true });
@@ -39,13 +69,19 @@ export default function App() {
 
   return (
     <main>
+      <Sky />
       <header className="greeting">
-        <svg className="stars" viewBox="0 0 272 160" aria-hidden="true">
-          <path d="M136 14Q142 74 202 80Q142 86 136 146Q130 86 70 80Q130 74 136 14Z" />
-          <path className="rose" d="M34 22Q36 40 54 42Q36 44 34 62Q32 44 14 42Q32 40 34 22Z" />
-          <path className="rose" d="M240 92Q242 110 260 112Q242 114 240 132Q238 114 220 112Q238 110 240 92Z" />
-          <path d="M226 14Q227 25 238 26Q227 27 226 38Q225 27 214 26Q225 25 226 14Z" />
-        </svg>
+        <div className="stars">
+          <Star />
+          <svg viewBox="0 0 272 160" aria-hidden="true">
+            <path className="rose" d="M34 22Q36 40 54 42Q36 44 34 62Q32 44 14 42Q32 40 34 22Z" />
+            <path
+              className="rose"
+              d="M240 92Q242 110 260 112Q242 114 240 132Q238 114 220 112Q238 110 240 92Z"
+            />
+            <path d="M226 14Q227 25 238 26Q227 27 226 38Q225 27 214 26Q225 25 226 14Z" />
+          </svg>
+        </div>
         <h1>
           Happy
           <br />
@@ -53,8 +89,8 @@ export default function App() {
         </h1>
         <p>With love, for the year behind us and the one we are about to begin.</p>
         <ul className="swatches">
-          {colours.map((c) => (
-            <li key={c.id}>
+          {colours.map((c, i) => (
+            <li key={c.id} style={vars({ "--from-centre": Math.abs(i - 3) })}>
               <a href={`#${c.id}`} aria-label={`Go to ${c.name}`}>
                 <span style={{ background: c.hex }} />
               </a>
@@ -64,22 +100,33 @@ export default function App() {
       </header>
 
       <section>
-        <h2>Colours</h2>
-        <p className="hint">Tap a colour to copy its code.</p>
+        <h2 data-reveal="">Colours</h2>
+        <p className="hint" data-reveal="">
+          Tap a colour to copy its code.
+        </p>
         <ul className="colours">
           {colours.map((c) => (
-            <li key={c.id} id={c.id}>
+            <li key={c.id} id={c.id} data-reveal="">
               <button
                 type="button"
                 className={c.dark ? undefined : "on-light"}
-                onClick={() => copy(c.id, c.hex)}
+                onClick={(e) => copy(e, c.id, c.hex)}
                 style={{ background: c.hex, color: c.dark ? "var(--cream)" : "var(--plum)" }}
               >
                 <strong>{c.name}</strong>
                 <span className="code" aria-live="polite">
-                  {copied?.id === c.id ? (copied.ok ? "Copied" : "Couldn’t copy") : c.hex}
+                  {copied?.id === c.id ? (
+                    <span key="result" className="swap">
+                      {copied.ok ? "Copied" : "Couldn’t copy"}
+                    </span>
+                  ) : (
+                    <span key="hex">{c.hex}</span>
+                  )}
                 </span>
                 <span className="use">{c.use}</span>
+                {ripple?.id === c.id && (
+                  <span key={ripple.n} className="ripple" style={{ left: ripple.x, top: ripple.y }} />
+                )}
               </button>
             </li>
           ))}
@@ -87,12 +134,21 @@ export default function App() {
       </section>
 
       <section>
-        <h2>Cormorant Garamond</h2>
-        <p className="hint">Five fixed sizes, two weights.</p>
+        <h2 data-reveal="">Cormorant Garamond</h2>
+        <p className="hint" data-reveal="">
+          Five fixed sizes, two weights.
+        </p>
         <ul className="sizes">
           {sizes.map((s) => (
-            <li key={s.name}>
-              <p style={{ font: `var(--type-${s.type})`, color: s.gold ? "var(--gold)" : undefined }}>
+            <li key={s.name} data-reveal="">
+              <p
+                className="sample"
+                style={{
+                  font: `var(--type-${s.type})`,
+                  color: s.gold ? "var(--gold)" : undefined,
+                  ...vars({ "--start": s.px === 18 ? 1 : 18 / s.px }),
+                }}
+              >
                 {s.sample}
               </p>
               <p className="spec">
@@ -104,18 +160,21 @@ export default function App() {
       </section>
 
       <section className="letter">
-        <h2>All together</h2>
-        <p className="note">Sample text, ready for your own words.</p>
-        <h3>My love,</h3>
-        <p>
-          Another year is almost over, and the part I would keep is the time I spent next to you.
+        <h2 data-reveal="">All together</h2>
+        <p className="note" data-reveal="">
+          Sample text, ready for your own words.
         </p>
-        <p>
-          Thank you for the long talks, the quiet mornings, and every time you made me laugh when I
-          needed it.
+        <h3 data-reveal="">My love,</h3>
+        <Words>Another year is almost over, and the part I would keep is the time I spent next to you.</Words>
+        <Words>
+          Thank you for the long talks, the quiet mornings, and every time you made me laugh when I needed it.
+        </Words>
+        <Words>Whatever the next one brings, I want to meet it with you.</Words>
+        <Star reveal />
+        <p className="close" data-reveal="">
+          Happy New Year.
+          <br />I love you.
         </p>
-        <p>Whatever the next one brings, I want to meet it with you.</p>
-        <p className="close">Happy New Year.<br />I love you.</p>
       </section>
     </main>
   );

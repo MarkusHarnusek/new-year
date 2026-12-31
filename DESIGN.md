@@ -43,7 +43,16 @@ Flat. No shadows.
 ## Shapes
 Four-point stars and fine gold lines. Colour strips have square corners.
 
+## Motion
+All of it lives in `src/motion.css` and `src/motion.tsx`, on one easing curve (`--ease`).
+- **Opening:** the glow rises, the star opens with sparks, light sweeps the title, the line draws, the swatches spread from the centre.
+- **Scrolling:** titles sweep in, colour strips pour from the left, type samples grow from 18 px to their size, the letter lights up word by word. The glow crosses from the top of the screen to the bottom; browsers without scroll timelines keep the top glow.
+- **Touch:** colours ripple from the finger, and a star gives sparks when tapped.
+- **Reduced motion:** short fades only, no loops, no sparks.
+
 ## Do's and Don'ts
 - **Do** use only the five sizes and two weights.
 - **Don't** set text in Rose or place long text in Gold.
-- **Don't** add more motion: the stars open once on load, and not at all under reduced motion.
+- **Do** let every animation read as light from the gold star, and play each entrance once.
+- **Don't** loop anything except the faint background stars, and keep those in the side margins, off the text.
+- **Don't** add bounce, parallax or movement longer than about a second.
