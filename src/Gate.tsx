@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { unseal } from "./crypto";
 import { Fireworks } from "./Fireworks";
 import sealed from "./letter.json";
-import { BIG_STAR, Star } from "./motion";
+import { BIG_STAR, Stars } from "./motion";
 
 type State = "idle" | "checking" | "wrong" | "failed" | "open";
 
@@ -45,23 +45,13 @@ export function Gate({ onOpen }: { onOpen: (letter: string) => void }) {
     <main className="gate" data-state={state}>
       <Fireworks />
       <header>
-        <div className="stars">
-          <Star />
-          <svg viewBox="0 0 272 160" aria-hidden="true">
-            <path className="rose" d="M34 22Q36 40 54 42Q36 44 34 62Q32 44 14 42Q32 40 34 22Z" />
-            <path
-              className="rose"
-              d="M240 92Q242 110 260 112Q242 114 240 132Q238 114 220 112Q238 110 240 92Z"
-            />
-            <path d="M226 14Q227 25 238 26Q227 27 226 38Q225 27 214 26Q225 25 226 14Z" />
-          </svg>
-        </div>
+        <Stars />
         <h1>
           Happy
           <br />
           New Year
         </h1>
-        <p className="subtitle">This is meant for <strong>you</strong> and <strong>only</strong> you.<br></br>Only you know how to access this &lt;3.</p>
+        <p className="subtitle">This is meant for <strong>you</strong> and <strong>only</strong> you.<br></br><strong>Only</strong> you <strong>know</strong> how to access this &lt;3.</p>
       </header>
 
       <div className="entry">

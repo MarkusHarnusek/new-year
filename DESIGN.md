@@ -27,7 +27,7 @@ The classic New Year greeting: centred, gold on deep red and purple, generous in
 - **Candle gold:** titles, lines and stars.
 - **Cream:** reading text.
 - **Blush:** quiet text and notes.
-- **Rose:** small ornaments. At 3.9:1 on wine it is too weak for text. Gold, cream and blush all reach at least 6.6:1.
+- **Rose:** ornaments, including the outline hearts in the letter. At 3.9:1 on wine it is too weak for text. Gold, cream and blush all reach at least 6.6:1.
 
 ## Typography
 Libre Baskerville, self-hosted. Its letters are wide and open for readability. Nothing goes below 16 px or weight 500.
@@ -41,23 +41,29 @@ One column, at most 30rem wide, with 24 px side margins and 96 px above each sec
 Flat. No shadows.
 
 ## Shapes
-Four-point stars and fine gold lines.
+Four-point stars on the opening page, outline hearts in the letter (never filled), and fine gold lines.
 
 ## Components
+- **Countdown:** the page before midnight. The star, one Body line in cream, and three equal columns for hours, minutes and seconds in the style of the counter, with two-digit numbers in Display. All of it is centred on the screen.
 - **Password pill:** 56 px high, up to 320 px wide, fully rounded, with a 1 px gold border and no fill. Text is Body in cream, the placeholder is blush. A round gold button with a plum arrow sits inside the right end. Focus adds a second gold outline around the pill. A wrong password turns the border rose and shows a Small blush message below.
+- **Counter:** four equal columns for days, hours, minutes and seconds, split by faint gold lines. Numbers are Title in gold with equal-width digits, units are Small in blush, and the short lines above and below are Body in cream. The digits change without animation.
+- **Scroll hint:** a small rose outline heart at the foot of the letter screen, under a Small blush note. It never covers text.
 
 ## Motion
 All of it lives in `src/motion.css` and `src/motion.tsx`, on one easing curve (`--ease`).
+- **Midnight:** the countdown holds at zero while the star draws in, then the star bursts: gold light and sparks cross the whole screen as the text fades (about two seconds in all), and the opening follows. It plays only for someone watching the countdown; after midnight the site starts at the opening page.
 - **Opening:** the glow rises, the star opens with sparks, light sweeps the title, and a gold light opens into the password pill.
 - **Fireworks:** drawn on a canvas (`src/Fireworks.tsx`) low on the opening page, below the password pill, in gold, rose, blush and cream. Rockets rise and burst continuously, with no fade or cut at the top.
 - **Password:** the arrow becomes a turning star while checking. A wrong password shakes the pill once. The right one fades out the star, title and pill while the small fireworks carry on. One rocket climbs and bursts across the whole screen in every spark colour, and the small fireworks fade out just as it bursts. The letter starts to appear half a second before the last spark is gone, when the sparks are barely visible, and has no fireworks after that.
-- **Scrolling:** titles sweep in and the letter lights up word by word. The glow crosses from the top of the screen to the bottom; browsers without scroll timelines keep the top glow.
-- **Touch:** a star gives sparks when tapped.
+- **Scrolling:** titles sweep in and the letter lights up word by word as each line rises above the lower fifth of the screen. Everything appears in reading order at one steady pace, and a paragraph finishes before anything after it starts. Fast scrolling never speeds it up: lines already off the top are filled in, and typing resumes at the first visible line. The opening page does not scroll. The glow crosses from the top of the screen to the bottom; browsers without scroll timelines keep the top glow.
+- **Heart:** a line slowly draws the outline heart when you reach it (about three seconds). As it closes, small outline hearts float up one after another and fade.
+- **Scroll hint:** fades in a second after the typing has caught up with the scrolling, drifts gently down and up, and fades out when typing resumes. It does not show at the end of the letter.
+- **Touch:** the star gives sparks when tapped. The heart draws itself again over a faint outline.
 - **Reduced motion:** short fades only, no loops, no sparks, no fireworks.
 
 ## Do's and Don'ts
-- **Do** use only the five sizes and two weights (500 and 600), plus 700 for `<strong>`.
+- **Do** use only the five sizes and two weights (500 and 600), plus 700 for `<strong>`, which is also gold (`**text**` in the letter).
 - **Don't** set text in Rose or place long text in Gold.
-- **Do** let every animation read as light from the gold star, and play each entrance once.
-- **Don't** loop anything except the fireworks on the opening page and the faint background stars. Keep the stars in the side margins, off the text.
-- **Don't** add bounce, parallax or movement longer than about a second, except the fireworks.
+- **Do** let every animation read as light from the gold star or the heart, and play each entrance once.
+- **Don't** loop anything except the fireworks on the opening page, the scroll hint, and the faint background stars and hearts. Keep the background ones in the side margins, off the text.
+- **Don't** add bounce, parallax or movement longer than about a second, except the midnight burst, the fireworks and the heart.
