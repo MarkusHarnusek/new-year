@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 export const BIG_STAR = "M66 0Q72 60 132 66Q72 72 66 132Q60 72 0 66Q60 60 66 0Z";
-const HEART =
+export const HEART =
   "M66 112C40 91 18 71 18 46C18 30 30 20 43 20C53 20 61 26 66 35C71 26 79 20 89 20C102 20 114 30 114 46C114 71 92 91 66 112Z";
 const SPARKS = 12;
 

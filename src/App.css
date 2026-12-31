@@ -15,20 +15,41 @@ h2 {
   margin-bottom: 1rem;
 }
 
-/* Countdown: everything in the middle of the screen. */
+/* Countdown: in the middle of the screen, or at the top above the cat games. */
 .wait {
   min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(1rem + env(safe-area-inset-top));
   padding-bottom: calc(1rem + env(safe-area-inset-bottom));
   display: grid;
-  align-content: center;
+  grid-template: 1fr auto 1fr / 100%;
   justify-items: center;
   text-align: center;
 }
 
+.wait[data-state="playing"] {
+  grid-template-rows: 0fr auto 1fr;
+}
+
+.clock {
+  grid-row: 2;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
+
+/* Half size, and the negative margins give back the space that scaling leaves empty. */
+.wait[data-state="playing"] .stars {
+  transform: scale(0.5);
+  margin-block: -2.5rem;
+}
+
+/* Two lines high while waiting, so the change to a shorter line does not make the page jump. */
 .wait .text {
-  margin: 1.5rem 0 1rem;
+  display: grid;
+  align-content: center;
+  min-height: 3.8rem;
+  margin: 1rem 0;
   text-wrap: balance;
 }
 
@@ -41,6 +62,271 @@ h2 {
   font: var(--type-display);
 }
 
+.wait[data-state="playing"] .cats {
+  min-height: 18rem;
+}
+
+.wait[data-state="playing"] .text {
+  min-height: 1.9rem;
+  margin: 0.5rem 0;
+}
+
+.bored {
+  grid-row: 3;
+  align-self: start;
+  height: 3rem;
+  margin-top: 2rem;
+  padding: 0 1.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 1.5rem;
+  background: none;
+  color: var(--gold);
+  font: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cat games: everything below the countdown. */
+.cats {
+  grid-row: 3;
+  contain: size; /* takes the space that is left and never pushes the countdown */
+  width: 100%;
+  padding-top: 1rem;
+  display: grid;
+  grid-template: auto minmax(8rem, 1fr) / 100%;
+  justify-items: center;
+}
+
+.cats .note {
+  position: relative;
+  z-index: 1; /* falling stars pass behind it */
+  font: var(--type-small);
+  color: var(--blush);
+}
+
+.arena {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.catcher {
+  --thumb: 5.5rem; /* room for the thumb below the cat */
+  touch-action: none; /* dragging moves the cat, never the page */
+}
+
+/* The ground. */
+.catcher::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 var(--thumb);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+.catcher > * {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+
+.falling {
+  top: 0;
+  width: 34px;
+  opacity: 0;
+  fill: var(--gold);
+}
+
+.falling.love,
+.love svg {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 14;
+  stroke-linejoin: round;
+}
+
+.catcher .cat {
+  bottom: var(--thumb);
+  width: 104px;
+}
+
+.catcher .cat svg {
+  display: block;
+}
+
+.boxes {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / 1fr 1fr;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.box {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.box > svg {
+  position: absolute; /* so the drawing never stretches the row */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carton {
+  fill: var(--paper);
+  stroke: var(--ribbon);
+  stroke-width: 1.5;
+}
+
+.ribbon {
+  fill: var(--ribbon);
+}
+
+.love {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.love svg {
+  grid-area: 1 / 1;
+  width: 1.5rem;
+}
+
+/* What the cats say. */
+.callout {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+  padding: 0.125rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--cream);
+  color: var(--plum);
+  font: var(--type-small);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.callout::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(50% - 0.375rem);
+  border: solid transparent;
+  border-width: 0.5rem 0.375rem 0;
+  border-top-color: var(--cream);
+}
+
+/* The thumbprint that shows how to play. */
+.tip {
+  bottom: 0;
+}
+
+.tip svg {
+  display: block;
+  width: 7.5rem;
+  translate: -50%;
+  opacity: 0.5;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tip .pad {
+  fill: rgb(255 255 255 / 0.2);
+  stroke: none;
+}
+
+.voice {
+  bottom: calc(var(--thumb) + 8.75rem); /* just above the ears */
+}
+
+.voice .callout {
+  top: auto;
+  bottom: 0;
+}
+
+/* The cats themselves. The colours are set by coat() in Cats.tsx. */
+.fur {
+  fill: var(--fur);
+}
+
+.blaze {
+  fill: var(--blaze);
+}
+
+.paw {
+  fill: var(--paw);
+  stroke: var(--plum);
+  stroke-width: 1.5;
+}
+
+.mark-fill {
+  fill: var(--mark);
+}
+
+.mark,
+.ink,
+.tail {
+  fill: none;
+  stroke: var(--plum);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark {
+  stroke: var(--stripes);
+  stroke-width: 4;
+}
+
+.tail {
+  stroke: var(--fur);
+  stroke-width: 11;
+}
+
+.whiskers {
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.pink {
+  fill: var(--rose);
+}
+
+.open {
+  fill: var(--plum);
+}
+
+.glint {
+  fill: var(--cream);
+}
+
+.closed,
+[data-happy] .open {
+  visibility: hidden;
+}
+
+[data-happy] .closed {
+  visibility: visible;
+}
+
 /* Gate: equal rows above and below keep the pill in the middle, clear of the keyboard. */
 .gate {
   min-height: 100vh;
@@ -51,6 +337,11 @@ h2 {
   grid-template: 1fr auto 1fr / 100%;
   justify-items: center;
   text-align: center;
+}
+
+/* The midnight burst is wider than the screen. Without this, phones zoom out to fit it. */
+html:has(.wait) body {
+  overflow-x: clip;
 }
 
 /* Neither page scrolls, except on screens too short to show all of it. */
