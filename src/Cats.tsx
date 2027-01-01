@@ -374,11 +374,24 @@ const GAMES = [
   { name: "Peekaboo", hint: "Pat the kitties before they hide in their box ;)", Game: Peekaboo },
 ];
 
-/** One of two small games, chosen at random, to pass the time until midnight. Neither keeps score. */
-export function Cats() {
-  const [{ name, hint, Game }] = useState(() => pick(GAMES));
+/**
+ * One of two small games, chosen at random. Neither keeps score.
+ * With `choose`, a switch above the game changes it.
+ */
+export function Cats({ choose = false }: { choose?: boolean }) {
+  const [game, setGame] = useState(() => pick(GAMES));
+  const { name, hint, Game } = game;
   return (
-    <section className="cats" aria-label={name}>
+    <section className={choose ? "cats choose" : "cats"} aria-label={name}>
+      {choose && (
+        <div className="switch" role="group" aria-label="Game">
+          {GAMES.map((g) => (
+            <button key={g.name} type="button" aria-pressed={g === game} onClick={() => setGame(g)}>
+              {g.name}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="note">{hint}</p>
       <Game />
     </section>

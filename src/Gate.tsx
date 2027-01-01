@@ -11,7 +11,9 @@ const MESSAGES: Partial<Record<State, string>> = {
   failed: "This browser couldn’t open it. Try Safari or Chrome.",
 };
 
-export function Gate({ onOpen }: { onOpen: (letter: string) => void }) {
+type Props = { onOpen: (letter: string) => void; onPlay: () => void };
+
+export function Gate({ onOpen, onPlay }: Props) {
   const [password, setPassword] = useState("");
   const [state, setState] = useState<State>("idle");
   const input = useRef<HTMLInputElement>(null);
@@ -89,9 +91,19 @@ export function Gate({ onOpen }: { onOpen: (letter: string) => void }) {
         </form>
       </div>
 
-      <p id="gate-message" className="message" role="status">
-        {MESSAGES[state]}
-      </p>
+      <div>
+        <p id="gate-message" className="message" role="status">
+          {MESSAGES[state]}
+        </p>
+        <button
+          type="button"
+          className="outlined play"
+          disabled={state === "checking" || state === "open"}
+          onClick={onPlay}
+        >
+          Play with the cats
+        </button>
+      </div>
     </main>
   );
 }

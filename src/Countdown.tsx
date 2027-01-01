@@ -12,7 +12,7 @@ export const UNLOCK = Date.parse("2027-01-01T00:00:00+01:00");
 /** The line above the countdown. **text** is bold. */
 const TEXT = "Awwwhhh.. someone's gotta be patient ;)";
 const BORED = "I'm boreedddd.. :("; // the button that opens the cat games
-const PLAYING = "..fine, here are some cats to pass the time :3"; // replaces TEXT once they are open
+export const PLAYING = "..fine, here are some cats to pass the time :3"; // replaces TEXT once they are open
 
 const SECOND = 1000;
 const BURST = 2100; // ms from zero to the password page: keep the midnight section of motion.css in step
@@ -71,7 +71,7 @@ export function Countdown({ onOpen }: { onOpen: () => void }) {
       {playing ? (
         <Cats />
       ) : (
-        <button type="button" className="bored" onClick={() => setPlaying(true)}>
+        <button type="button" className="outlined bored" onClick={() => setPlaying(true)}>
           {BORED}
         </button>
       )}

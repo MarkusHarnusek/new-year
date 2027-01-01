@@ -74,8 +74,15 @@ h2 {
 .bored {
   grid-row: 3;
   align-self: start;
-  height: 3rem;
   margin-top: 2rem;
+}
+
+.back {
+  margin-top: 0.5rem;
+}
+
+.outlined {
+  height: 3rem;
   padding: 0 1.75rem;
   border: 1px solid var(--gold);
   border-radius: 1.5rem;
@@ -87,7 +94,7 @@ h2 {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Cat games: everything below the countdown. */
+/* Cat games: everything below the countdown, or below the way back to the password. */
 .cats {
   grid-row: 3;
   contain: size; /* takes the space that is left and never pushes the countdown */
@@ -96,6 +103,40 @@ h2 {
   display: grid;
   grid-template: auto minmax(8rem, 1fr) / 100%;
   justify-items: center;
+}
+
+.cats.choose {
+  grid-template-rows: auto auto minmax(8rem, 1fr);
+}
+
+.switch {
+  position: relative;
+  z-index: 1; /* like the note below it */
+  width: 20rem;
+  max-width: 100%;
+  height: 2.75rem;
+  margin-bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--gold);
+  border-radius: 1.375rem;
+}
+
+.switch button {
+  padding: 0;
+  border: 0;
+  border-radius: 1.375rem;
+  background: none;
+  color: var(--gold);
+  font: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.switch [aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--plum);
 }
 
 .cats .note {
@@ -482,6 +523,10 @@ html:has(.wait) body {
   font: var(--type-small);
   color: var(--blush);
   text-wrap: balance;
+}
+
+.gate .play {
+  margin-top: 0.5rem;
 }
 
 /* Both cover the whole screen, so no spark is cut off at an edge. */
